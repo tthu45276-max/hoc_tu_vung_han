@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Tiếng Hàn 3 Bước</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #fff7f9;
+      --surface: #ffffff;
+      --soft-pink: #fce7f0;
+      --border-pink: #f4cbd9;
+      --accent: #d96b94;
+      --accent-dark: #b84e76;
+      --text-main: #3b232e;
+      --text-muted: #7c5c69;
+      --ok-bg: #e8f7ee;
+      --ok-border: #52b788;
+      --ok-text: #1b6b43;
+      --err-bg: #fdecef;
+      --err-border: #e56b6f;
+      --err-text: #9e2a2b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+      background: var(--bg-pink);
+      color: var(--text-main);
+      padding: 24px 16px 56px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .top-title {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .top-title h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .top-title p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .steps-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--soft-pink);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border-pink);
+      margin-bottom: 18px;
+    }
+
+    .step-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .step-btn.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      border-color: var(--border-pink);
+      box-shadow: 0 3px 10px rgba(217, 107, 148, 0.12);
+    }
+
+    .section {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(217, 107, 148, 0.08);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--text-main);
+    }
+
+    .badge {
+      background: var(--soft-pink);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* BẢNG TỪ VỰNG PHẦN 1 */
+    .vocab-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid #f9dce6;
+    }
+
+    th {
+      background: var(--soft-pink);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .kr-cell {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .flash-box {
+      background: var(--bg-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 14px;
+    }
+
+    .flash-word {
+      font-family: 'Noto Sans KR', 'Be Vietnam Pro', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .flash-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .row-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border-pink);
+      background: var(--soft-pink);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #f8d4e2;
+    }
+
+    .btn-main {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-main:hover {
+      background: var(--accent-dark);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-pink);
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1 1 150px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-pink);
+      background: #fff;
+      font-family: 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    /* PHẦN 2: NỐI TỪ */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .match-item {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-pink);
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .match-item.selected {
+      background: var(--soft-pink);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .match-item.matched {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      cursor: default;
+    }
+
+    .match-item.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    /* PHẦN 3: ĐIỀN KHUYẾT & DỊCH CÂU */
+    .sentence-box {
+      background: var(--bg-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .kr-sentence {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .hint-line {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .field-group input {
+      width: 100%;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback.err {
+      display: block;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-title">
+      <h1>Lộ Trình Học Tiếng Hàn 3 Phần</h1>
+      <p>1. Học từ &amp; nghĩa → 2. Nối từ → 3. Điền khuyết chữ Hàn &amp; dịch nguyên câu</p>
+    </div>
+
+    <div class="steps-nav">
+      <button class="step-btn active" id="btnStep1" onclick="goStep(1)">Phần 1: Từ &amp; Nghĩa</button>
+      <button class="step-btn" id="btnStep2" onclick="goStep(2)">Phần 2: Nối từ</button>
+      <button class="step-btn" id="btnStep3" onclick="goStep(3)">Phần 3: Điền &amp; Dịch</button>
+    </div>
+
+    <!-- PHẦN 1: HỌC TỪ VÀ BIẾT NGHĨA -->
+    <section class="section active" id="step1">
+      <div class="sec-head">
+        <h2>Phần 1: Làm quen từ tiếng Hàn</h2>
+        <span class="badge" id="vocabBadge">6 từ</span>
+      </div>
+
+      <div class="vocab-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Từ tiếng Hàn</th>
+              <th>Nghĩa tiếng Việt</th>
+            </tr>
+          </thead>
+          <tbody id="vocabTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="flash-box" onclick="flipSingleCard()">
+        <div class="flash-word" id="miniCardText">안녕하세요</div>
+        <div class="flash-sub" id="miniCardHint">Bấm vào ô này để xem nghĩa tiếng Việt</div>
+      </div>
+
+      <div class="row-btns">
+        <div>
+          <button class="btn" onclick="prevMini()">Từ trước</button>
+          <button class="btn" onclick="nextMini()">Từ sau</button>
+        </div>
+        <button class="btn btn-main" onclick="goStep(2)">Qua Phần 2: Nối từ →</button>
+      </div>
+
+      <div class="add-row">
+        <input type="text" id="newKr" placeholder="Thêm từ tiếng Hàn (VD: 책)">
+        <input type="text" id="newVi" placeholder="Nghĩa tiếng Việt (VD: Quyển sách)">
+        <button class="btn btn-main" onclick="addVocabItem()">Thêm từ</button>
+      </div>
+    </section>
+
+    <!-- PHẦN 2: NỐI TỪ -->
+    <section class="section" id="step2">
+      <div class="sec-head">
+        <h2>Phần 2: Nối từ tiếng Hàn với nghĩa</h2>
+        <span class="badge" id="matchProgress">Đã nối: 0 / 4</span>
+      </div>
+      <p style="margin: 0 0 10px; font-size: 13px; color: var(--text-muted);">
+        Bấm chọn 1 ô tiếng Hàn bên trái, rồi bấm chọn 1 ô nghĩa tiếng Việt bên phải cho khớp.
+      </p>
+
+      <div class="match-grid">
+        <div class="match-col" id="colKr">
+          <div class="match-col-title">Tiếng Hàn</div>
+        </div>
+        <div class="match-col" id="colVi">
+          <div class="match-col-title">Nghĩa tiếng Việt</div>
+        </div>
+      </div>
+
+      <div class="feedback" id="matchFeedback"></div>
+
+      <div class="row-btns" style="margin-top: 16px;">
+        <button class="btn" onclick="setupMatchGame()">Đổi bộ từ nối mới</button>
+        <button class="btn btn-main" onclick="goStep(3)">Qua Phần 3: Điền &amp; Dịch →</button>
+      </div>
+    </section>
+
+    <!-- PHẦN 3: ĐIỀN KHUYẾT CHỮ HÀN & DỊCH NGUYÊN CÂU -->
+    <section class="section" id="step3">
+      <div class="sec-head">
+        <h2>Phần 3: Điền khuyết chữ Hàn &amp; dịch câu</h2>
+        <span class="badge" id="qIndexBadge">Câu 1 / 4</span>
+      </div>
+
+      <div class="sentence-box">
+        <div class="kr-sentence" id="sentenceKr">오늘 학교에 ______.</div>
+        <div class="hint-line" id="sentenceHint">Gợi ý từ vựng: đi (가다)</div>
+      </div>
+
+      <div class="field-group">
+        <label for="blankInput">1. Điền chữ Hàn vào chỗ khuyết:</label>
+        <input type="text" id="blankInput" placeholder="Gõ chữ Hàn vào đây (VD: 가요)">
+      </div>
+
+      <div class="field-group">
+        <label for="transInput">2. Dịch nghĩa nguyên câu sang tiếng Việt:</label>
+        <input type="text" id="transInput" placeholder="Gõ nghĩa cả câu (VD: Hôm nay tôi đi đến trường)">
+      </div>
+
+      <div class="row-btns">
+        <button class="btn btn-main" onclick="checkSentenceTask()">Kiểm tra đáp án</button>
+        <div>
+          <button class="btn" onclick="prevQuestion()">Câu trước</button>
+          <button class="btn" onclick="nextQuestion()">Câu tiếp</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="qFeedback"></div>
+    </section>
+  </div>
+
+  <script>
+    const vocabList = JSON.parse(localStorage.getItem('pinkKoreanVocab')) || [
+      { kr: "안녕하세요", vi: "Xin chào" },
+      { kr: "감사합니다", vi: "Cảm ơn" },
+      { kr: "학교", vi: "Trường học" },
+      { kr: "물", vi: "Nước" },
+      { kr: "책", vi: "Quyển sách" },
+      { kr: "공부하다", vi: "Học tập" }
+    ];
+
+    const sentenceTasks = [
+      {
+        template: "오늘 학교에 ______.",
+        hint: "Gợi ý: đi (dạng lịch sự đuôi -아요/어요 từ 가다)",
+        acceptedKr: ["가요", "가어요"],
+        sampleKr: "가요",
+        keywordsVi: ["hôm nay", "trường", "đi"],
+        sampleVi: "Hôm nay (tôi) đi đến trường."
+      },
+      {
+        template: "______ 주세요.",
+        hint: "Gợi ý: nước (물)",
+        acceptedKr: ["물"],
+        sampleKr: "물",
+        keywordsVi: ["cho", "nước"],
+        sampleVi: "Làm ơn cho (tôi) nước."
+      },
+      {
+        template: "한국어를 ______.",
+        hint: "Gợi ý: học tập (공부하다 -> dạng lịch sự)",
+        acceptedKr: ["공부해요"],
+        sampleKr: "공부해요",
+        keywordsVi: ["học", "tiếng hàn"],
+        sampleVi: "(Tôi) học tiếng Hàn."
+      },
+      {
+        template: "이 ______ 재미있어요.",
+        hint: "Gợi ý: quyển sách (책)",
+        acceptedKr: ["책이", "책은"],
+        sampleKr: "책이",
+        keywordsVi: ["quyển sách", "sách", "thú vị", "hay"],
+        sampleVi: "Quyển sách này rất hay / thú vị."
+      }
+    ];
+
+    let miniIdx = 0;
+    let miniShowVi = false;
+    let selectedKr = null;
+    let selectedVi = null;
+    let matchedCount = 0;
+    let totalPairs = 0;
+    let qIdx = 0;
+
+    function goStep(stepNum) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById('btnStep' + n).classList.toggle('active', n === stepNum);
+        document.getElementById('step' + n).classList.toggle('active', n === stepNum);
+      });
+      if (stepNum === 2 && totalPairs === 0) setupMatchGame();
+      if (stepNum === 3) renderQuestion();
+    }
+
+    function renderVocabTable() {
+      const tbody = document.getElementById('vocabTableBody');
+      tbody.innerHTML = '';
+      vocabList.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="kr-cell">${item.kr}</td><td>${item.vi}</td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('vocabBadge').innerText = `${vocabList.length} từ`;
+      renderMiniCard();
+    }
+
+    function renderMiniCard() {
+      if (!vocabList.length) return;
+      const cur = vocabList[miniIdx % vocabList.length];
+      const textEl = document.getElementById('miniCardText');
+      const hintEl = document.getElementById('miniCardHint');
+      if (miniShowVi) {
+        textEl.innerText = cur.vi;
+        textEl.style.color = '#1b6b43';
+        hintEl.innerText = `Nghĩa của từ "${cur.kr}" — bấm để quay lại`;
+      } else {
+        textEl.innerText = cur.kr;
+        textEl.style.color = '#3b232e';
+        hintEl.innerText = 'Bấm vào ô này để xem nghĩa tiếng Việt';
+      }
+    }
+
+    function flipSingleCard() {
+      miniShowVi = !miniShowVi;
+      renderMiniCard();
+    }
+
+    function nextMini() {
+      miniIdx = (miniIdx + 1) % vocabList.length;
+      miniShowVi = false;
+      renderMiniCard();
+    }
+
+    function prevMini() {
+      miniIdx = (miniIdx - 1 + vocabList.length) % vocabList.length;
+      miniShowVi = false;
+      renderMiniCard();
+    }
+
+    function addVocabItem() {
+      const kr = document.getElementById('newKr').value.trim();
+      const vi = document.getElementById('newVi').value.trim();
+      if (!kr || !vi) return;
+      vocabList.push({ kr, vi });
+      localStorage.setItem('pinkKoreanVocab', JSON.stringify(vocabList));
+      document.getElementById('newKr').value = '';
+      document.getElementById('newVi').value = '';
+      miniIdx = vocabList.length - 1;
+      miniShowVi = false;
+      renderVocabTable();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setupMatchGame() {
+      const pool = shuffleArray(vocabList).slice(0, Math.min(4, vocabList.length));
+      totalPairs = pool.length;
+      matchedCount = 0;
+      selectedKr = null;
+      selectedVi = null;
+
+      const fb = document.getElementById('matchFeedback');
+      fb.className = 'feedback';
+      fb.innerText = '';
+
+      const colKr = document.getElementById('colKr');
+      const colVi = document.getElementById('colVi');
+      colKr.innerHTML = '<div class="match-col-title">Tiếng Hàn</div>';
+      colVi.innerHTML = '<div class="match-col-title">Nghĩa tiếng Việt</div>';
+
+      pool.forEach(pair => {
+        const btn = document.createElement('button');
+        btn.className = 'match-item';
+        btn.innerText = pair.kr;
+        btn.dataset.pairId = pair.kr;
+        btn.onclick = () => pickMatch('kr', btn);
+        colKr.appendChild(btn);
+      });
+
+      shuffleArray(pool).forEach(pair => {
+        const btn = document.createElement('button');
+        btn.className = 'match-item';
+        btn.innerText = pair.vi;
+        btn.dataset.pairId = pair.kr;
+        btn.onclick = () => pickMatch('vi', btn);
+        colVi.appendChild(btn);
+      });
+
+      updateMatchProgress();
+    }
+
+    function pickMatch(side, btn) {
+      if (btn.classList.contains('matched')) return;
+
+      if (side === 'kr') {
+        document.querySelectorAll('#colKr .match-item').forEach(el => el.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedKr = btn;
+      } else {
+        document.querySelectorAll('#colVi .match-item').forEach(el => el.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedVi = btn;
+      }
+
+      if (selectedKr && selectedVi) {
+        const a = selectedKr;
+        const b = selectedVi;
+        selectedKr = null;
+        selectedVi = null;
+
+        if (a.dataset.pairId === b.dataset.pairId) {
+          a.classList.remove('selected');
+          b.classList.remove('selected');
+          a.classList.add('matched');
+          b.classList.add('matched');
+          a.disabled = true;
+          b.disabled = true;
+          matchedCount++;
+          updateMatchProgress();
+
+          if (matchedCount === totalPairs) {
+            const fb = document.getElementById('matchFeedback');
+            fb.className = 'feedback ok';
+            fb.innerText = 'Nối xong hết rồi! Bạn chuyển sang Phần 3 để điền khuyết và dịch câu nhé.';
+          }
+        } else {
+          a.classList.remove('selected');
+          b.classList.remove('selected');
+          a.classList.add('wrong');
+          b.classList.add('wrong');
+          setTimeout(() => {
+            a.classList.remove('wrong');
+            b.classList.remove('wrong');
+          }, 450);
+        }
+      }
+    }
+
+    function updateMatchProgress() {
+      document.getElementById('matchProgress').innerText = `Đã nối: ${matchedCount} / ${totalPairs}`;
+    }
+
+    function renderQuestion() {
+      const q = sentenceTasks[qIdx];
+      document.getElementById('qIndexBadge').innerText = `Câu ${qIdx + 1} / ${sentenceTasks.length}`;
+      document.getElementById('sentenceKr').innerText = q.template;
+      document.getElementById('sentenceHint').innerText = q.hint;
+      document.getElementById('blankInput').value = '';
+      document.getElementById('transInput').value = '';
+      const fb = document.getElementById('qFeedback');
+      fb.className = 'feedback';
+      fb.innerText = '';
+    }
+
+    function checkSentenceTask() {
+      const q = sentenceTasks[qIdx];
+      const userKr = document.getElementById('blankInput').value.trim();
+      const userVi = document.getElementById('transInput').value.trim().toLowerCase();
+      const fb = document.getElementById('qFeedback');
+
+      const krOk = q.acceptedKr.includes(userKr);
+      const viMatchedCount = q.keywordsVi.filter(kw => userVi.includes(kw)).length;
+      const viOk = userVi.length > 0 && viMatchedCount >= Math.max(1, q.keywordsVi.length - 1);
+
+      if (krOk && viOk) {
+        fb.className = 'feedback ok';
+        fb.innerText = `Đúng cả hai phần luôn! Câu hoàn chỉnh: "${q.template.replace('______', q.sampleKr)}" — Nghĩa tham khảo: ${q.sampleVi}`;
+      } else {
+        fb.className = 'feedback err';
+        fb.innerText = `Chỗ khuyết nên điền: "${q.sampleKr}" | Dịch câu tham khảo: "${q.sampleVi}"`;
+      }
+    }
+
+    function nextQuestion() {
+      qIdx = (qIdx + 1) % sentenceTasks.length;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      qIdx = (qIdx - 1 + sentenceTasks.length) % sentenceTasks.length;
+      renderQuestion();
+    }
+
+    renderVocabTable();
+    setupMatchGame();
+    renderQuestion();
+  </script>
+</body>
+</html>
