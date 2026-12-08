@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Tiếng Hàn 3 Bước Cùng Cô Giáo Chibi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #fff7f9;
+      --surface: #ffffff;
+      --soft-pink: #fce7f0;
+      --border-pink: #f4cbd9;
+      --accent: #d96b94;
+      --accent-dark: #b84e76;
+      --text-main: #3b232e;
+      --text-muted: #7c5c69;
+      --ok-bg: #e8f7ee;
+      --ok-border: #52b788;
+      --ok-text: #1b6b43;
+      --err-bg: #fdecef;
+      --err-border: #e56b6f;
+      --err-text: #9e2a2b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+      background: var(--bg-pink);
+      color: var(--text-main);
+      padding: 22px 16px 56px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 660px;
+    }
+
+    .top-title {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .top-title h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .top-title p {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* KHUNG CÔ GIÁO CHIBI + LỜI HƯỚNG DẪN */
+    .teacher-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(217, 107, 148, 0.09);
+    }
+
+    .chibi-svg {
+      width: 86px;
+      height: 86px;
+      flex-shrink: 0;
+      animation: teacherBob 2.5s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .chibi-svg.cheer {
+      animation: teacherJump 0.65s ease;
+    }
+
+    .chibi-svg.scold {
+      animation: teacherTilt 0.45s ease;
+    }
+
+    .pointer-arm {
+      transform-origin: 68px 66px;
+      animation: pointWave 1.8s ease-in-out infinite;
+    }
+
+    .eye-lid {
+      transform-origin: center;
+      animation: blinkEye 4s infinite;
+    }
+
+    @keyframes teacherBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes teacherJump {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-12px) scale(1.05); }
+      65% { transform: translateY(-2px) scale(0.99); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    @keyframes teacherTilt {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+
+    @keyframes pointWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-7deg); }
+    }
+
+    @keyframes blinkEye {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+
+    .speech-box {
+      flex: 1;
+      background: var(--bg-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 15px;
+      padding: 11px 14px;
+    }
+
+    .speech-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 3px;
+    }
+
+    .speech-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .speech-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border-pink);
+      background: #fff;
+      color: var(--accent-dark);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: var(--soft-pink);
+    }
+
+    .steps-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--soft-pink);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border-pink);
+      margin-bottom: 16px;
+    }
+
+    .step-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .step-btn.active {
+      background: var(--surface);
+      color: var(--accent-dark);
+      border-color: var(--border-pink);
+      box-shadow: 0 3px 10px rgba(217, 107, 148, 0.12);
+    }
+
+    .section {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(217, 107, 148, 0.08);
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--text-main);
+    }
+
+    .badge {
+      background: var(--soft-pink);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .vocab-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #f9dce6;
+    }
+
+    th {
+      background: var(--soft-pink);
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .kr-cell {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .flash-box {
+      background: var(--bg-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 14px;
+    }
+
+    .flash-word {
+      font-family: 'Noto Sans KR', 'Be Vietnam Pro', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .flash-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .row-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border-pink);
+      background: var(--soft-pink);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: #f8d4e2; }
+
+    .btn-main {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-main:hover { background: var(--accent-dark); }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-pink);
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1 1 150px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-pink);
+      background: #fff;
+      font-family: 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .match-item {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-pink);
+      background: var(--bg-pink);
+      color: var(--text-main);
+      font-family: 'Noto Sans KR', 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .match-item.selected {
+      background: var(--soft-pink);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .match-item.matched {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      cursor: default;
+    }
+
+    .match-item.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .sentence-box {
+      background: var(--bg-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .kr-sentence {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .blank-highlight {
+      background: #ffe0ec;
+      color: var(--accent-dark);
+      padding: 1px 8px;
+      border-radius: 8px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .hint-line {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .field-group input { width: 100%; }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .feedback.err {
+      display: block;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    @media (max-width: 520px) {
+      .teacher-bar { flex-direction: column; text-align: center; }
+      .speech-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-title">
+      <h1>Lộ Trình Học Tiếng Hàn 3 Phần</h1>
+      <p>1. Học từ &amp; nghĩa → 2. Nối từ → 3. Điền khuyết chữ Hàn &amp; dịch nguyên câu</p>
+    </div>
+
+    <!-- CÔ GIÁO CHIBI HƯỚNG DẪN -->
+    <div class="teacher-bar">
+      <svg class="chibi-svg" id="chibiTeacher" viewBox="0 0 100 100" aria-label="Cô giáo chibi hướng dẫn">
+        <!-- Tóc sau -->
+        <ellipse cx="50" cy="44" rx="29" ry="27" fill="#6b3e4f" />
+        <!-- Nơ nhỏ trên đầu -->
+        <polygon points="34,17 24,11 26,22" fill="#f28cb1" />
+        <polygon points="34,17 44,11 42,22" fill="#f28cb1" />
+        <circle cx="34" cy="17" r="3.5" fill="#d96b94" />
+        <!-- Mặt -->
+        <ellipse cx="50" cy="46" rx="23" ry="20" fill="#fff0f4" stroke="#d96b94" stroke-width="2" />
+        <!-- Tóc mái -->
+        <path d="M27 42 Q34 25 50 28 Q66 25 73 42 Q64 34 56 39 Q50 32 44 39 Q36 34 27 42 Z" fill="#6b3e4f" />
+        <!-- Má hồng -->
+        <ellipse cx="35" cy="51" rx="4.5" ry="2.6" fill="#f7b7cf" />
+        <ellipse cx="65" cy="51" rx="4.5" ry="2.6" fill="#f7b7cf" />
+        <!-- Mắt chớp -->
+        <g class="eye-lid">
+          <circle cx="40" cy="47" r="3" fill="#3b232e" />
+          <circle cx="60" cy="47" r="3" fill="#3b232e" />
+          <circle cx="41" cy="46" r="1" fill="#fff" />
+          <circle cx="61" cy="46" r="1" fill="#fff" />
+        </g>
+        <!-- Miệng cười -->
+        <path d="M46 54 Q50 58 54 54" fill="none" stroke="#b84e76" stroke-width="2" stroke-linecap="round" />
+        <!-- Áo vest hồng nhạt -->
+        <path d="M31 78 Q50 65 69 78 L72 95 L28 95 Z" fill="#fce7f0" stroke="#d96b94" stroke-width="2" stroke-linejoin="round" />
+        <!-- Cà vạt / nơ cổ -->
+        <polygon points="50,74 46,82 50,86 54,82" fill="#d96b94" />
+        <!-- Tay cầm thước chỉ -->
+        <g class="pointer-arm">
+          <line x1="67" y1="76" x2="92" y2="54" stroke="#b84e76" stroke-width="3" stroke-linecap="round" />
+          <circle cx="93" cy="53" r="3.5" fill="#ec4899" />
+        </g>
+      </svg>
+
+      <div class="speech-box">
+        <div class="speech-label">Cô giáo chibi chỉ dẫn</div>
+        <div class="speech-text" id="teacherSpeech">
+          Chào em! Ở Phần 1, em bấm vào ô từ bên dưới để xem nghĩa tiếng Việt, rồi bấm "Qua Phần 2" nhé.
+        </div>
+        <div class="speech-actions">
+          <button class="mini-btn" onclick="askTeacherHint()">Cô gợi ý chữ này nào</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-nav">
+      <button class="step-btn active" id="btnStep1" onclick="goStep(1)">Phần 1: Từ &amp; Nghĩa</button>
+      <button class="step-btn" id="btnStep2" onclick="goStep(2)">Phần 2: Nối từ</button>
+      <button class="step-btn" id="btnStep3" onclick="goStep(3)">Phần 3: Điền &amp; Dịch</button>
+    </div>
+
+    <!-- PHẦN 1 -->
+    <section class="section active" id="step1">
+      <div class="sec-head">
+        <h2>Phần 1: Làm quen từ tiếng Hàn</h2>
+        <span class="badge" id="vocabBadge">6 từ</span>
+      </div>
+
+      <div class="vocab-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Từ tiếng Hàn</th>
+              <th>Nghĩa tiếng Việt</th>
+            </tr>
+          </thead>
+          <tbody id="vocabTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="flash-box" onclick="flipSingleCard()">
+        <div class="flash-word" id="miniCardText">안녕하세요</div>
+        <div class="flash-sub" id="miniCardHint">Bấm vào ô này để xem nghĩa tiếng Việt</div>
+      </div>
+
+      <div class="row-btns">
+        <div>
+          <button class="btn" onclick="prevMini()">Từ trước</button>
+          <button class="btn" onclick="nextMini()">Từ sau</button>
+        </div>
+        <button class="btn btn-main" onclick="goStep(2)">Qua Phần 2: Nối từ →</button>
+      </div>
+
+      <div class="add-row">
+        <input type="text" id="newKr" placeholder="Thêm từ tiếng Hàn (VD: 책)">
+        <input type="text" id="newVi" placeholder="Nghĩa tiếng Việt (VD: Quyển sách)">
+        <button class="btn btn-main" onclick="addVocabItem()">Thêm từ</button>
+      </div>
+    </section>
+
+    <!-- PHẦN 2 -->
+    <section class="section" id="step2">
+      <div class="sec-head">
+        <h2>Phần 2: Nối từ tiếng Hàn với nghĩa</h2>
+        <span class="badge" id="matchProgress">Đã nối: 0 / 4</span>
+      </div>
+      <p style="margin: 0 0 10px; font-size
