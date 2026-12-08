@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Flashcard Học Từ Vựng Tiếng Hàn</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; flex-direction: column; align-items: center; padding: 30px; }
+    .card { width: 320px; height: 180px; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; cursor: pointer; text-align: center; padding: 20px; user-select: none; transition: 0.2s; }
+    .card:hover { transform: scale(1.02); }
+    .controls, .add-form { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    button { padding: 10px 16px; border: none; border-radius: 6px; background: #2563eb; color: white; cursor: pointer; font-size: 14px; }
+    button:hover { background: #1d4ed8; }
+    input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; width: 145px; }
+  </style>
+</head>
+<body>
+
+  <h2>Flashcard Từ Vựng Tiếng Hàn</h2>
+  <div class="card" id="flashcard" onclick="flipCard()">Nhấn để xem nghĩa</div>
+
+  <div class="controls">
+    <button onclick="prevCard()">Trước</button>
+    <button onclick="nextCard()">Tiếp theo</button>
+  </div>
+
+  <div class="add-form">
+    <input type="text" id="wordInput" placeholder="Từ tiếng Hàn">
+    <input type="text" id="meaningInput" placeholder="Nghĩa tiếng Việt">
+    <button onclick="addWord()">Thêm từ</button>
+  </div>
+
+  <script>
+    let vocab = JSON.parse(localStorage.getItem('koreanVocab')) || [
+      { word: "안녕하세요", meaning: "Xin chào" },
+      { word: "감사합니다", meaning: "Cảm ơn" },
+      { word: "사랑해요", meaning: "Yêu / Thích" },
+      { word: "공부하다", meaning: "Học tập" }
+    ];
+    let index = 0;
+    let isFlipped = false;
+
+    function renderCard() {
+      const card = document.getElementById('flashcard');
+      card.innerText = isFlipped ? vocab[index].meaning : vocab[index].word;
+      card.style.color = isFlipped ? "#16a34a" : "#1e293b";
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      renderCard();
+    }
+
+    function nextCard() {
+      index = (index + 1) % vocab.length;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function prevCard() {
+      index = (index - 1 + vocab.length) % vocab.length;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function addWord() {
+      const w = document.getElementById('wordInput').value.trim();
+      const m = document.getElementById('meaningInput').value.trim();
+      if (!w || !m) return alert("Nhập đủ từ tiếng Hàn và nghĩa nhé!");
+      vocab.push({ word: w, meaning: m });
+      localStorage.setItem('koreanVocab', JSON.stringify(vocab));
+      document.getElementById('wordInput').value = '';
+      document.getElementById('meaningInput').value = '';
+      index = vocab.length - 1;
+      isFlipped = false;
+      renderCard();
+    }
+
+    renderCard();
+  </script>
+</body>
+</html>
