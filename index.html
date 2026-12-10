@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cô Giám Thị Thu Thảo Chibi - Trà My</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #fff7f9;
+      --surface: #ffffff;
+      --soft-pink: #fce7f0;
+      --border-pink: #f4cbd9;
+      --accent: #d96b94;
+      --accent-dark: #b84e76;
+      --text-main: #3b232e;
+      --text-muted: #7c5c69;
+      --ok-bg: #e8f7ee;
+      --ok-border: #52b788;
+      --ok-text: #1b6b43;
+      --err-bg: #fdecef;
+      --err-border: #e56b6f;
+      --err-text: #9e2a2b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+      background: var(--bg-pink);
+      color: var(--text-main);
+      padding: 24px 16px 64px;
+      display: flex;
+      justify-content: center;
+      transition: background 0.25s ease;
+    }
+
+    body.angry-mode {
+      background: #ffccd5;
+    }
+
+    body.angry-mode .card {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.35) !important;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeUp 0.24s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-pink);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 10px 26px rgba(217, 107, 148, 0.1);
+    }
+
+    .start-box, .circle-talk-box {
+      text-align: center;
+    }
+
+    .circle-talk-box {
+      border-radius: 36px;
+    }
+
+    .start-title {
+      margin: 0 0 18px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .big-chibi {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 22px;
+      display: block;
+      animation: floatGentle 2.2s ease-in-out infinite;
+    }
+
+    .wave-arm {
+      transform-origin: 78px 66px;
+      animation: waveHand 1.1s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-20deg); }
+    }
+
+    .round-bubble {
+      display: inline-block;
+      background: var(--soft-pink);
+      border: 2px solid var(--border-pink);
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .shake-chibi {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 18px;
+      display: block;
+      transform-origin: center bottom;
+      animation: shakeLeftRight 1.2s ease-in-out infinite;
+    }
+
+    @keyframes shakeLeftRight {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-12deg); }
+      75% { transform: rotate(12deg); }
+    }
+
+    .top-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--soft-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .score-banner {
+      background: var(--soft-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-align: center;
+    }
+
+    .btn {
+      width: 100%;
+      border: 1px solid var(--border-pink);
+      background: var(--soft-pink);
+      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #f8d4e2;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .table-box {
+      overflow-x: auto;
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #f9dce6;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    th {
+      background: var(--soft-pink);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .c-vowel {
+      width: 22%;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .c-mid {
+      width: 28%;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .c-read {
+      width: 50%;
+    }
+
+    .c-kr {
+      width: 32%;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 700;
+    }
+
+    .c-rom {
+      width: 34%;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .c-mean {
+      width: 34%;
+    }
+
+    .judge-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .judge-svg {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+    }
+
+    .judge-svg.angry {
+      animation: angryShake 0.35s ease-in-out infinite;
+    }
+
+    @keyframes angryShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px) rotate(-2deg); }
+      75% { transform: translateX(5px) rotate(2deg); }
+    }
+
+    .judge-say {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .draw-q {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .draw-pad {
+      width: 100%;
+      height: 220px;
+      border: 2px solid var(--border-pink);
+      border-radius: 16px;
+      background: #fffdfd;
+      touch-action: none;
+      display: block;
+    }
+
+    .result-box {
+      border: 1px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--bg-pink);
+      margin-bottom: 14px;
+    }
+
+    .wrong-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .wrong-chip {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .ok-chip {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .grade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .grade-item {
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .grade-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grade-target {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .grade-thumb {
+      width: 64px;
+      height: 48px;
+      border: 1px solid var(--border-pink);
+      border-radius: 8px;
+      background: #fffdfd;
+    }
+
+    .pill-tag {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .pill-tag.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .pill-tag.err {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .typing-prompt-box {
+      background: var(--bg-pink);
+      border: 1px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .typing-rom {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .typing-meaning {
+      font-size: 14px;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .kr-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid var(--border-pink);
+      border-radius: 14px;
+      font-family: 'Noto Sans KR', 'Be Vietnam Pro', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #fff;
+      outline: none;
+    }
+
+    .kr-input:focus {
+      border-color: var(--accent);
+    }
+
+    .typing-summary-item {
+      border: 1px solid var(--border-pink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: var(--bg-pink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-pink);
+      background: #fff;
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', 'Noto Sans KR', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .match-btn.kr-tile {
+      font-family: 'Noto Sans KR', 'Be Vietnam Pro', sans-serif;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .match-btn.selected {
+      background: var(--soft-pink);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(217, 107, 148, 0.25);
+    }
+
+    .match-btn.matched {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .match-btn.wrong-pair {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .final-avg-box {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 18px;
+      background: var(--soft-pink);
+      border: 2px solid var(--border-pink);
+      margin-bottom: 14px;
+    }
+
+    .final-avg-num {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .final-chibi-quote {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 1. Màn mở đầu -->
+    <section class="screen active" id="sStart">
+      <div class="card start-box">
+        <h1 class="start-title">Cô giám thị Thu Thảo CHIBI sẽ quan sát em Nguyễn Trà My!!</h1>
+        <svg class="big-chibi" viewBox="0 0 120 120" aria-label="Cô chibi vẫy tay">
+          <ellipse cx="60" cy="54" rx="34" ry="32" fill="#6b3e4f" />
+          <polygon points="40,22 28,15 31,28" fill="#f28cb1" />
+          <polygon points="40,22 52,15 49,28" fill="#f28cb1" />
+          <circle cx="40" cy="22" r="4" fill="#d96b94" />
+          <ellipse cx="60" cy="56" rx="27" ry="24" fill="#fff0f4" stroke="#d96b94" stroke-width="2.5" />
+          <path d="M33 52 Q42 32 60 35 Q78 32 87 52 Q76 42 67 48 Q60 40 53 48 Q44 42 33 52 Z" fill="#6b3e4f" />
+          <ellipse cx="42" cy="62" rx="5.5" ry="3.2" fill="#f7b7cf" />
+          <ellipse cx="78" cy="62" rx="5.5" ry="3.2" fill="#f7b7cf" />
+          <circle cx="48" cy="57" r="3.6" fill="#3b232e" />
+          <circle cx="72" cy="57" r="3.6" fill="#3b232e" />
+          <circle cx="49.2" cy="55.6" r="1.3" fill="#fff" />
+          <circle cx="73.2" cy="55.6" r="1.3" fill="#fff" />
+          <path d="M55 65 Q60 70 65 65" fill="none" stroke="#b84e76" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M38 92 Q60 76 82 92 L85 112 L35 112 Z" fill="#fce7f0" stroke="#d96b94" stroke-width="2.5" stroke-linejoin="round" />
+          <g class="wave-arm">
+            <path d="M80 86 Q98 68 96 48" fill="none" stroke="#d96b94" stroke-width="7" stroke-linecap="round" />
+            <circle cx="96" cy="46" r="6" fill="#fff0f4" stroke="#d96b94" stroke-width="2" />
+          </g>
+        </svg>
+        <button class="btn btn-primary" type="button" onclick="go('sBridge1')">Nhấn qua →</button>
+      </div>
+    </section>
+
+    <!-- 2. Khung thoại tròn tròn sau mở đầu -->
+    <section class="screen" id="sBridge1">
+      <div class="card circle-talk-box">
+        <div class="round-bubble">Bây giờ chúng ta sẽ ôn lại bài các từ vựng nhé Trà My</div>
+        <svg class="shake-chibi" viewBox="0 0 110 110" aria-label="Chibi lắc đầu qua lại">
+          <ellipse cx="55" cy="50" rx="31" ry="29" fill="#6b3e4f" />
+          <ellipse cx="55" cy="52" rx="25" ry="22" fill="#fff0f4" stroke="#d96b94" stroke-width="2.5" />
+          <path d="M30 48 Q38 30 55 33 Q72 30 80 48 Q70 39 62 44 Q55 37 48 44 Q40 39 30 48 Z" fill="#6b3e4f" />
+          <ellipse cx="39" cy="57" rx="5" ry="3" fill="#f7b7cf" />
+          <ellipse cx="71" cy="57" rx="5" ry="3" fill="#f7b7cf" />
+          <circle cx="45" cy="53" r="3.2" fill="#3b232e" />
+          <circle cx="65" cy="53" r="3.2" fill="#3b232e" />
+          <path d="M51 60 Q55 64 59 60" fill="none" stroke="#b84e76" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M35 86 Q55 72 75 86 L78 102 L32 102 Z" fill="#fce7f0" stroke="#d96b94" stroke-width="2.2" />
+        </svg>
+        <button class="btn btn-primary" type="button" onclick="openVowel1Min()">Nhấn qua →</button>
+      </div>
+    </section>
+
+    <!-- 3. Bảng 10 nguyên âm cơ bản (đồng hồ 1 phút, hết giờ tự sang trang) -->
+    <section class="screen" id="sVowel1Min">
+      <div class="top-pill">
+        <span>Nguyên âm cơ bản</span>
+        <span id="clock1Min">01:00</span>
+      </div>
+      <div class="card">
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th class="c-vowel">âm cơ bản</th>
+                <th class="c-mid">a ya u yu</th>
+                <th class="c-read">cách đọc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-vowel">ㅏ</td><td class="c-mid">a</td><td class="c-read">âm a mở</td></tr>
+              <tr><td class="c-vowel">ㅑ</td><td class="c-mid">ya</td><td class="c-read">âm ia / ya</td></tr>
+              <tr><td class="c-vowel">ㅓ</td><td class="c-mid">eo</td><td class="c-read">âm ơ mở miệng hơi rộng</td></tr>
+              <tr><td class="c-vowel">ㅕ</td><td class="c-mid">yeo</td><td class="c-read">âm iơ / yeo</td></tr>
+              <tr><td class="c-vowel">ㅗ</td><td class="c-mid">o</td><td class="c-read">âm ô tròn môi</td></tr>
+              <tr><td class="c-vowel">ㅛ</td><td class="c-mid">yo</td><td class="c-read">âm iô / yo</td></tr>
+              <tr><td class="c-vowel">ㅜ</td><td class="c-mid">u</td><td class="c-read">âm u tròn môi</td></tr>
+              <tr><td class="c-vowel">ㅠ</td><td class="c-mid">yu</td><td class="c-read">âm iu / yu</td></tr>
+              <tr><td class="c-vowel">ㅡ</td><td class="c-mid">eu</td><td class="c-read">âm ư dẹt môi (không tròn môi)</td></tr>
+              <tr><td class="c-vowel">ㅣ</td><td class="c-mid">i</td><td class="c-read">âm i</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="openVowelDraw()">Sang trang vẽ nguyên âm →</button>
+      </div>
+    </section>
+
+    <!-- 4. Luyện vẽ 10 nguyên âm: bấm Xong nộp và xóa khung vẽ ngay, không cần xóa tay -->
+    <section class="screen" id="sVowelDraw">
+      <div class="card">
+        <div class="top-pill">
+          <span>Luyện vẽ nguyên âm cơ bản</span>
+          <span id="vDrawProgress">Câu 1 / 10</span>
+        </div>
+
+        <div class="judge-row">
+          <svg class="judge-svg" id="vJudgeChibi" viewBox="0 0 100 100" aria-label="Cô giám thị Thu Thảo Chibi">
+            <ellipse cx="50" cy="44" rx="29" ry="27" fill="#6b3e4f" />
+            <ellipse cx="50" cy="46" rx="23" ry="20" fill="#fff0f4" stroke="#d96b94" stroke-width="2" />
+            <path d="M27 42 Q34 25 50 28 Q66 25 73 42 Q64 34 56 39 Q50 32 44 39 Q36 34 27 42 Z" fill="#6b3e4f" />
+            <ellipse cx="35" cy="51" rx="4.5" ry="2.6" fill="#f7b7cf" />
+            <ellipse cx="65" cy="51" rx="4.5" ry="2.6" fill="#f7b7cf" />
+            <circle cx="40" cy="47" r="3" fill="#3b232e" />
+            <circle cx="60" cy="47" r="3" fill="#3b232e" />
+            <path d="M46 54 Q50 58 54 54" fill="none" stroke="#b84e76" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M31 78 Q50 65 69 78 L72 95 L28 95 Z" fill="#fce7f0" stroke="#d96b94" stroke-width="2" />
+          </svg>
+          <div class="judge-say">Cô giám thị Thu Thảo Chibi đang quan sát em Nguyễn Trà My!</div>
+        </div>
+
+        <div class="draw-q" id="vDrawQuestion">Viết nguyên âm cơ bản của |a|</div>
+        <canvas class="draw-pad" id="vDrawCanvas"></canvas>
+
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" type="button" onclick="submitVowelDraw()">Xong</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Kết quả vẽ nguyên âm + chỉ ra nguyên âm sai + chibi báo tới phần giới thiệu -->
+    <section class="screen" id="sVowelResult">
+      <div class="card">
+        <div class="top-pill">
+          <span>Điểm luyện vẽ nguyên âm</span>
+          <span id="vScoreBadge">0 / 10</span>
+        </div>
+
+        <div class="judge-row">
+          <svg class="judge-svg" id="vResChibi" viewBox="0 0 100 100" aria-label="Cô giám thị Thu Thảo Chibi">
+            <ellipse cx="50" cy="44" rx="29" ry="27" fill="#6b3e4f" />
+            <ellipse cx="50" cy="46" rx="23" ry="20" fill="#fff0f4" stroke="#d96b94" stroke-width="2" />
+            <path d="M27 42 Q34 25 50 28 Q66 25 73 42 Q64 34 56 39 Q50 32 44 39 Q36 34 27 42 Z" fill="#6b3e4f" />
+            <ellipse cx="35" cy="51" rx="4.5" ry="2.6" fill="#f7b7cf" />
+            <ellipse cx="65" cy="51" rx="4.5" ry="2.6" fill="#f7b7cf" />
+            <circle cx="40" cy="47" r="3" fill="#3b232e" />
+            <circle cx="60" cy="47" r="3" fill="#3b232e" />
+            <path d="M46 54 Q50 58 54 54" fill="none" stroke="#b84e76" stroke-width="2.2" stroke-linecap="round" />
+            <g id="vResWrinkle" style="display:none;">
+              <path d="M68 18 L75 18 M71.5 14.5 L71.5 21.5" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M24 22 L31 27 M31 22 L24 27" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M44 38 L49 41 M56 38 L51 41" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+            <path d="M31 78 Q50 65 69 78 L72 95 L28 95 Z" fill="#fce7f0" stroke="#d96b94" stroke-width="2" />
+          </svg>
+          <div class="judge-say" id="vResSay">Tiếp theo tới phần giới thiệu nhaaa</div>
+        </div>
+
+        <div class="score-banner" id="vScoreBanner">Điểm nguyên âm: 0 / 10 (Thang 10: 0.00)</div>
+
+        <div class="result-box">
+          <div style="font-weight:700;font-size:13.5px;">Các nguyên âm làm sai:</div>
+          <div class="wrong-chips" id="vWrongChips"></div>
+        </div>
+
+        <div class="grade-list" id="vDetailList"></div>
+
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" type="button" onclick="openIntro2Min()">Tiếp theo tới phần giới thiệu nhaaa →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Phần giới thiệu: 3 cột tiếng hàn | ( - - ) | nghĩa, đồng hồ 2 phút tự sang trang -->
+    <section class="screen" id="sIntro">
+      <div class="top-pill">
+        <span>Phần giới thiệu</span>
+        <span id="clock2Min">02:00</span>
+      </div>
+      <div class="card">
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th class="c-kr">tiếng hàn</th>
+                <th class="c-rom">( - - )</th>
+                <th class="c-mean">nghĩa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c-kr">안녕하세요</td>
+                <td class="c-rom">(An-nyeong-ha-se-yo)</td>
+                <td class="c-mean">Xin chào (lịch sự, dùng được mọi lúc).</td>
+              </tr>
+              <tr>
+                <td class="c-kr">만나서 반갑습니다</td>
+                <td class="c-rom">(Man-na-seo ban-gap-seum-ni-da)</td>
+                <td class="c-mean">Rất vui được gặp bạn.</td>
+              </tr>
+              <tr>
+                <td class="c-kr">잘 지냈어요?</td>
+                <td class="c-rom">(Jal ji-nae-sseo-yo?)</td>
+                <td class="c-mean">Dạo này bạn khỏe không?</td>
+              </tr>
+              <tr>
+                <td class="c-kr">안녕히 가세요</td>
+                <td class="c-rom">(An-nyeong-hi ga-se-yo)</td>
+                <td class="c-mean">Tạm biệt (nói với người ra về).</td>
+              </tr>
+              <tr>
+                <td class="c-kr">안녕히 계세요</td>
+                <td class="c-rom">(An-nyeong-hi gye-se-yo)</td>
+                <td class="c-mean">Tạm biệt (nói với người ở lại).</td>
+              </tr>
+              <tr>
+                <td class="c-kr">저는 트라 미입니다</td>
+                <td class="c-rom">(Jeo-neun Teu-ra Mi-im-ni-da)</td>
+                <td class="c-mean">Tôi là Trà My.</td>
+              </tr>
+              <tr>
+                <td class="c-kr">감사합니다</td>
+                <td class="c-rom">(Gam-sa-ham-ni-da)</td>
+                <td class="c-mean">Cảm ơn bạn.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="openTypingScreen()">Sang trang nhập chữ Hàn →</button>
+      </div>
+    </section>
+
+    <!-- 7. Trang nhập chữ Hàn -> hiện điểm ra -> qua bảng ngày/tháng -->
+    <section class="screen" id="sTyping">
+      <div class="card">
+        <div class="top-pill">
+          <span>Nhập chữ Hàn</span>
+          <span id="typingProgress">Câu 1 / 7</span>
+        </div>
+
+        <div class="score-banner" id="typingScoreBanner">Điểm nhập chữ Hàn: 0 / 7</div>
+
+        <div class="typing-prompt-box">
+          <div class="typing-rom" id="typingRom">An-nyeong-ha-se-yo</div>
+          <div class="typing-meaning" id="typingMeaning">Xin chào (lịch sự, dùng được mọi lúc).</div>
+        </div>
+
+        <input
+          type="text"
+          class="kr-input"
+          id="krInput"
+          placeholder="Nhập chữ Hàn tại đây..."
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        >
+
+        <div class="grid-2">
+          <button class="btn" type="button" onclick="finishTypingToDate()">Hiện điểm &amp; qua Tháng/Ngày →</button>
+          <button class="btn btn-primary" type="button" id="btnNextTyping" onclick="submitTypingStep()">Xong →</button>
+        </div>
+
+        <div class="grade-list" id="typingList" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <!-- 8. Bảng từ vựng Tháng / Ngày / Thứ / Hôm nay (đồng hồ 1 phút, hết giờ tự sang vẽ) -->
+    <section class="screen" id="sDateTable">
+      <div class="top-pill">
+        <span>Thời gian &amp; ngày tháng</span>
+        <span id="clockDate1Min">01:00</span>
+      </div>
+      <div class="card">
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th class="c-mean">tiếng việt</th>
+                <th class="c-kr">tiếng hàn</th>
+                <th class="c-rom">cách đọc</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="c-mean">Tháng</td><td class="c-kr">월</td><td class="c-rom">(wol)</td></tr>
+              <tr><td class="c-mean">Ngày</td><td class="c-kr">일</td><td class="c-rom">(il)</td></tr>
+              <tr><td class="c-mean">Thứ</td><td class="c-kr">요일</td><td class="c-rom">(yo-il)</td></tr>
+              <tr><td class="c-mean">Hôm nay</td><td class="c-kr">오늘</td><td class="c-rom">(o-neul)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="openDateDraw()">Sang trang vẽ lại chữ Hàn →</button>
+      </div>
+    </section>
+
+    <!-- 9. Vẽ lại tiếng Hàn của Tháng/Ngày/Thứ/Hôm nay: đúng mới chấm, sai trừ điểm -->
+    <section class="screen" id="sDateDraw">
+      <div class="card">
+        <div class="top-pill">
+          <span>Vẽ lại từ vựng thời gian</span>
+          <span id="dDrawProgress">Từ 1 / 4</span>
+        </div>
+
+        <div class="score-banner" id="dDrawScoreLive">Điểm hiện tại: 0 (Sai trừ 1 điểm)</div>
+
+        <div class="draw-q" id="dDrawQuestion">Vẽ chữ Hàn cho: Tháng (wol)</div>
+        <canvas class="draw-pad" id="dDrawCanvas"></canvas>
+
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" type="button" onclick="submitDateDraw()">Xong</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Hiện điểm vẽ Tháng/Ngày + qua thẳng phần 12 tháng (không cần bấm học xong) -->
+    <section class="screen" id="sDateResult">
+      <div class="card">
+        <div class="top-pill">
+          <span>Điểm vẽ từ vựng thời gian</span>
+          <span id="dResBadge">0 / 4</span>
+        </div>
+
+        <div class="score-banner" id="dResBanner">Điểm của em: 0 / 4</div>
+        <div class="grade-list" id="dResList"></div>
+
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" type="button" onclick="openMonthsMatch()">Qua nối từ 12 tháng →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Nối từ 12 tháng với từ Hàn xáo trộn -->
+    <section class="screen" id="sMonthsMatch">
+      <div class="card">
+        <div class="top-pill">
+          <span>Nối từ 12 tháng (xáo trộn)</span>
+          <span id="matchProgress">Đã nối: 0 / 12</span>
+        </div>
+
+        <div class="score-banner" id="matchScoreBanner">Điểm nối từ 12 tháng: 0 / 12</div>
+        <div style="font-size:13px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">
+          Chọn 1 ô bên trái (ví dụ <strong>Tháng 8 (pa-rwol)</strong>) rồi chọn chữ tiếng Hàn tương ứng bên phải.
+        </div>
+
+        <div class="match-grid">
+          <div class="match-col" id="leftMonthsCol"></div>
+          <div class="match-col" id="rightMonthsCol"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" type="button" onclick="openFinalAverage()">Hoàn thành &amp; xem tổng kết trung bình →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Tổng kết trung bình các phần có điểm + câu nói của cô giáo chibi -->
+    <section class="screen" id="sFinal">
+      <div class="card">
+        <div class="top-pill">
+          <span>Tổng kết trung bình các phần</span>
+          <span id="finalAvgPill">Trung bình: 0.0 / 10</span>
+        </div>
+
+        <div class="final-avg-box">
+          <div class="final-avg-num" id="finalAvgBig">0.0 / 10</div>
+          <div class="final-chibi-quote" id="finalChibiQuote"></div>
+        </div>
+
+        <div class="grade-list" id="finalBreakdownList"></div>
+
+        <div style="margin-top:14px;">
+          <button class="btn btn-primary" type="button" onclick="go('sStart')">Làm lại từ đầu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const vowels = [
+      { ch: "ㅏ", key: "a" },
+      { ch: "ㅑ", key: "ya" },
+      { ch: "ㅓ", key: "eo" },
+      { ch: "ㅕ", key: "yeo" },
+      { ch: "ㅗ", key: "o" },
+      { ch: "ㅛ", key: "yo" },
+      { ch: "ㅜ", key: "u" },
+      { ch: "ㅠ", key: "yu" },
+      { ch: "ㅡ", key: "eu" },
+      { ch: "ㅣ", key: "i" }
+    ];
+
+    const introTypingData = [
+      { kr: "안녕하세요", rom: "An-nyeong-ha-se-yo", meaning: "Xin chào (lịch sự, dùng được mọi lúc)." },
+      { kr: "만나서 반갑습니다", rom: "Man-na-seo ban-gap-seum-ni-da", meaning: "Rất vui được gặp bạn." },
+      { kr: "잘 지냈어요?", rom: "Jal ji-nae-sseo-yo?", meaning: "Dạo này bạn khỏe không?" },
+      { kr: "안녕히 가세요", rom: "An-nyeong-hi ga-se-yo", meaning: "Tạm biệt (nói với người ra về)." },
+      { kr: "안녕히 계세요", rom: "An-nyeong-hi gye-se-yo", meaning: "Tạm biệt (nói với người ở lại)." },
+      { kr: "저는 트라 미입니다", rom: "Jeo-neun Teu-ra Mi-im-ni-da", meaning: "Tôi là Trà My." },
+      { kr: "감사합니다", rom: "Gam-sa-ham-ni-da", meaning: "Cảm ơn bạn." }
+    ];
+
+    const dateWords = [
+      { label: "Tháng", rom: "wol", kr: "월", minStrokes: 2, maxStrokes: 4 },
+      { label: "Ngày", rom: "il", kr: "일", minStrokes: 2, maxStrokes: 4 },
+      { label: "Thứ", rom: "yo-il", kr: "요일", minStrokes: 5, maxStrokes: 10 },
+      { label: "Hôm nay", rom: "o-neul", kr: "오늘", minStrokes: 3, maxStrokes: 7 }
+    ];
+
+    const months12 = [
+      { id: 1, label: "Tháng 1 (i-rwol)", kr: "일월" },
+      { id: 2, label: "Tháng 2 (i-wol)", kr: "이월" },
+      { id: 3, label: "Tháng 3 (sa-mwol)", kr: "삼월" },
+      { id: 4, label: "Tháng 4 (sa-wol)", kr: "사월" },
+      { id: 5, label: "Tháng 5 (o-wol)", kr: "오월" },
+      { id: 6, label: "Tháng 6 (yu-wol)", kr: "유월" },
+      { id: 7, label: "Tháng 7 (chi-rwol)", kr: "칠월" },
+      { id: 8, label: "Tháng 8 (pa-rwol)", kr: "팔월" },
+      { id: 9, label: "Tháng 9 (gu-wol)", kr: "구월" },
+      { id: 10, label: "Tháng 10 (si-wol)", kr: "시월" },
+      { id: 11, label: "Tháng 11 (si-bi-rwol)", kr: "십일월" },
+      { id: 12, label: "Tháng 12 (si-bi-wol)", kr: "십이월" }
+    ];
+
+    let t1 = null, t2 = null, t3 = null;
+    let vIdx = 0, tIdx = 0, dIdx = 0;
+
+    let vRecords = vowels.map(v => ({ ch: v.ch, key: v.key, strokes: [], ok: false }));
+    let typingRecords = introTypingData.map(x => ({ ...x, userInput: "", ok: false, done: false }));
+    let dRecords = dateWords.map(w => ({ ...w, strokes: [], ok: false, done: false }));
+
+    let selectedMonthId = null;
+    let selectedKrId = null;
+    let matchedMap = {}; // monthId -> krId
+    let wrongPairCount = 0;
+    let shuffledRightMonths = [];
+
+    function stopTimers() {
+      clearInterval(t1);
+      clearInterval(t2);
+      clearInterval(t3);
+    }
+
+    function go(id) {
+      if (id !== 'sVowelResult') {
+        document.body.classList.remove('angry-mode');
+      }
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'sVowelDraw') requestAnimationFrame(() => fitPad(vCanvas, vSaved));
+      if (id === 'sDateDraw') requestAnimationFrame(() => fitPad(dCanvas, dSaved));
+    }
+
+    function openVowel1Min() {
+      stopTimers();
+      go('sVowel1Min');
+      let sec = 60;
+      const el = document.getElementById('clock1Min');
+      const paint = () => {
+        el.innerText = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      };
+      paint();
+      t1 = setInterval(() => {
+        sec--;
+        paint();
+        if (sec <= 0) {
+          clearInterval(t1);
+          openVowelDraw();
+        }
+      }, 1000);
+    }
+
+    function setupDrawingPad(canvasEl, getSaved, setSaved) {
+      const ctx = canvasEl.getContext('2d');
+      let down = false;
+      let active = [];
+
+      function fit() {
+        const rect = canvasEl.getBoundingClientRect();
+        if (!rect.width) return;
+        canvasEl.width = Math.round(rect.width);
+        canvasEl.height = Math.round(rect.height);
+        redraw();
+      }
+
+      function redraw() {
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        ctx.strokeStyle = '#3b232e';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        const list = active.length ? [...getSaved(), active] : getSaved();
+        list.forEach(st => {
+          if (!st.length) return;
+          ctx.beginPath();
+          ctx.moveTo(st[0].x, st[0].y);
+          for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+          ctx.stroke();
+        });
+      }
+
+      function pt(e) {
+        const rect = canvasEl.getBoundingClientRect();
+        const cx = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+        const cy = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+        return { x: cx - rect.left, y: cy - rect.top };
+      }
+
+      canvasEl.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        down = true;
+        active = [pt(e)];
+        redraw();
+      });
+
+      canvasEl.addEventListener('pointermove', e => {
+        if (!down) return;
+        e.preventDefault();
+        active.push(pt(e));
+        redraw();
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!down) return;
+        down = false;
+        if (active.length > 1) setSaved([...getSaved(), active]);
+        active = [];
+        redraw();
+      });
+
+      function clearNow() {
+        setSaved([]);
+        active = [];
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+      }
+
+      return { fit, clearNow };
+    }
+
+    const vCanvas = document.getElementById('vDrawCanvas');
+    let vSaved = [];
+    const vPad = setupDrawingPad(vCanvas, () => vSaved, arr => { vSaved = arr; });
+
+    const dCanvas = document.getElementById('dDrawCanvas');
+    let dSaved = [];
+    const dPad = setupDrawingPad(dCanvas, () => dSaved, arr => { dSaved = arr; });
+
+    function fitPad(el, savedArr) {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width) return;
+      el.width = Math.round(rect.width);
+      el.height = Math.round(rect.height);
+      const ctx = el.getContext('2d');
+      ctx.clearRect(0, 0, el.width, el.height);
+      ctx.strokeStyle = '#3b232e';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      savedArr.forEach(st => {
+        if (!st.length) return;
+        ctx.beginPath();
+        ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+        ctx.stroke();
+      });
+    }
+
+    function parseStroke(st) {
+      let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      st.forEach(p => {
+        if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+      });
+      const dx = maxX - minX, dy = maxY - minY;
+      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      let dir = 'x';
+      if (dy > dx * 1.3 && dy > 18) dir = 'v';
+      else if (dx > dy * 1.3 && dx > 18) dir = 'h';
+      return { dir, cx, cy };
+    }
+
+    function isVowelMatch(target, strokes) {
+      if (!strokes || !strokes.length) return false;
+      const parts = strokes.map(parseStroke);
+      const vList = parts.filter(p => p.dir === 'v');
+      const hList = parts.filter(p => p.dir === 'h');
+      switch (target) {
+        case 'ㅏ': return strokes.length === 2 && vList.length === 1 && hList.length === 1 && hList[0].cx > vList[0].cx;
+        case 'ㅑ': return strokes.length === 3 && vList.length === 1 && hList.length === 2 && hList.every(h => h.cx > vList[0].cx);
+        case 'ㅓ': return strokes.length === 2 && vList.length === 1 && hList.length === 1 && hList[0].cx < vList[0].cx;
+        case 'ㅕ': return strokes.length === 3 && vList.length === 1 && hList.length === 2 && hList.every(h => h.cx < vList[0].cx);
+        case 'ㅗ': return strokes.length === 2 && hList.length === 1 && vList.length === 1 && vList[0].cy < hList[0].cy;
+        case 'ㅛ': return strokes.length === 3 && hList.length === 1 && vList.length === 2 && vList.every(v => v.cy < hList[0].cy);
+        case 'ㅜ': return strokes.length === 2 && hList.length === 1 && vList.length === 1 && vList[0].cy > hList[0].cy;
+        case 'ㅠ': return strokes.length === 3 && hList.length === 1 && vList.length === 2 && vList.every(v => v.cy > hList[0].cy);
+        case 'ㅡ': return strokes.length === 1 && hList.length === 1;
+        case 'ㅣ': return strokes.length === 1 && vList.length === 1;
+        default: return false;
+      }
+    }
+
+    function openVowelDraw() {
+      stopTimers();
+      vIdx = 0;
+      vRecords = vowels.map(v => ({ ch: v.ch, key: v.key, strokes: [], ok: false }));
+      vPad.clearNow();
+      syncVowelPrompt();
+      go('sVowelDraw');
+    }
+
+    function syncVowelPrompt() {
+      const cur = vowels[vIdx];
+      document.getElementById('vDrawProgress').innerText = `Câu ${vIdx + 1} / ${vowels.length}`;
+      document.getElementById('vDrawQuestion').innerText = `Viết nguyên âm cơ bản của |${cur.key}|`;
+    }
+
+    function submitVowelDraw() {
+      const target = vowels[vIdx];
+      const ok = isVowelMatch(target.ch, vSaved);
+      vRecords[vIdx] = {
+        ch: target.ch,
+        key: target.key,
+        strokes: vSaved.map(st => st.map(p => ({ x: p.x, y: p.y }))),
+        ok
+      };
+      // Nộp xong tự xóa khung vẽ ngay để học trò biết đã nộp
+      vPad.clearNow();
+
+      if (vIdx < vowels.length - 1) {
+        vIdx++;
+        syncVowelPrompt();
+      } else {
+        showVowelResult();
+      }
+    }
+
+    function drawMini(miniCanvas, strokes) {
+      const mctx = miniCanvas.getContext('2d');
+      mctx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      if (!strokes || !strokes.length) return;
+      let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      strokes.forEach(st => st.forEach(p => {
+        if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+      }));
+      const w = Math.max(maxX - minX, 1);
+      const h = Math.max(maxY - minY, 1);
+      const scale = Math.min((miniCanvas.width - 12) / w, (miniCanvas.height - 10) / h);
+      const ox = (miniCanvas.width - w * scale) / 2 - minX * scale;
+      const oy = (miniCanvas.height - h * scale) / 2 - minY * scale;
+
+      mctx.strokeStyle = '#3b232e';
+      mctx.lineWidth = 2.6;
+      mctx.lineCap = 'round';
+      mctx.lineJoin = 'round';
+      strokes.forEach(st => {
+        if (!st.length) return;
+        mctx.beginPath();
+        mctx.moveTo(st[0].x * scale + ox, st[0].y * scale + oy);
+        for (let i = 1; i < st.length; i++) mctx.lineTo(st[i].x * scale + ox, st[i].y * scale + oy);
+        mctx.stroke();
+      });
+    }
+
+    function getVowelScore10() {
+      const okCount = vRecords.filter(r => r.ok).length;
+      return (okCount / vowels.length) * 10;
+    }
+
+    function showVowelResult() {
+      const okCount = vRecords.filter(r => r.ok).length;
+      const wrongList = vRecords.filter(r => !r.ok);
+      const s10 = getVowelScore10().toFixed(1);
+
+      document.getElementById('vScoreBadge').innerText = `${okCount} / ${vowels.length}`;
+      document.getElementById('vScoreBanner').innerText = `Điểm vẽ nguyên âm: ${okCount} / ${vowels.length} (Quy đổi: ${s10}/10)`;
+
+      const chibi = document.getElementById('vResChibi');
+      const wrinkle = document.getElementById('vResWrinkle');
+      if (wrongList.length > 0) {
+        document.body.classList.add('angry-mode');
+        chibi.classList.add('angry');
+        wrinkle.style.display = 'block';
+        document.getElementById('vResSay').innerText = 'Trà My sao em lại sai!! Tiếp theo tới phần giới thiệu nhaaa';
+      } else {
+        document.body.classList.remove('angry-mode');
+        chibi.classList.remove('angry');
+        wrinkle.style.display = 'none';
+        document.getElementById('vResSay').innerText = 'Tiếp theo tới phần giới thiệu nhaaa';
+      }
+
+      const chipsEl = document.getElementById('vWrongChips');
+      chipsEl.innerHTML = '';
+      if (!wrongList.length) {
+        const sp = document.createElement('span');
+        sp.className = 'ok-chip';
+        sp.innerText = 'Không có nguyên âm nào sai';
+        chipsEl.appendChild(sp);
+      } else {
+        wrongList.forEach(item => {
+          const sp = document.createElement('span');
+          sp.className = 'wrong-chip';
+          sp.innerText = `${item.ch} (|${item.key}|)`;
+          chipsEl.appendChild(sp);
+        });
+      }
+
+      const listEl = document.getElementById('vDetailList');
+      listEl.innerHTML = '';
+      vRecords.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'grade-item';
+
+        const left = document.createElement('div');
+        left.className = 'grade-left';
+
+        const chBox = document.createElement('div');
+        chBox.className = 'grade-target';
+        chBox.innerText = item.ch;
+
+        const mini = document.createElement('canvas');
+        mini.width = 64;
+        mini.height = 48;
+        mini.className = 'grade-thumb';
+        drawMini(mini, item.strokes);
+
+        const info = document.createElement('div');
+        info.innerHTML = `<div style="font-weight:700;font-size:13px;">|${item.key}| (${item.ch})</div>`;
+
+        left.appendChild(chBox);
+        left.appendChild(mini);
+        left.appendChild(info);
+
+        const tag = document.createElement('span');
+        tag.className = `pill-tag ${item.ok ? 'ok' : 'err'}`;
+        tag.innerText = item.ok ? 'Đúng' : 'Sai';
+
+        row.appendChild(left);
+        row.appendChild(tag);
+        listEl.appendChild(row);
+      });
+
+      go('sVowelResult');
+    }
+
+    function openIntro2Min() {
+      stopTimers();
+      go('sIntro');
+      let sec = 120;
+      const el = document.getElementById('clock2Min');
+      const paint = () => {
+        el.innerText = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      };
+      paint();
+      t2 = setInterval(() => {
+        sec--;
+        paint();
+        if (sec <= 0) {
+          clearInterval(t2);
+          openTypingScreen();
+        }
+      }, 1000);
+    }
+
+    function normText(s) {
+      return (s || '').trim().replace(/\s+/g, ' ');
+    }
+
+    function getTypingScore10() {
+      const okCount = typingRecords.filter(r => r.done && r.ok).length;
+      return (okCount / introTypingData.length) * 10;
+    }
+
+    function openTypingScreen() {
+      stopTimers();
+      tIdx = 0;
+      typingRecords = introTypingData.map(x => ({ ...x, userInput: "", ok: false, done: false }));
+      syncTypingPrompt();
+      renderTypingList();
+      go('sTyping');
+      setTimeout(() => document.getElementById('krInput').focus(), 50);
+    }
+
+    function syncTypingPrompt() {
+      const cur = introTypingData[tIdx];
+      document.getElementById('typingProgress').innerText = `Câu ${tIdx + 1} / ${introTypingData.length}`;
+      document.getElementById('typingRom').innerText = cur.rom;
+      document.getElementById('typingMeaning').innerText = cur.meaning;
+      document.getElementById('krInput').value = '';
+      document.getElementById('btnNextTyping').innerText = tIdx < introTypingData.length - 1 ? 'Xong →' : 'Xong & hiện điểm';
+    }
+
+    function renderTypingList() {
+      const okCount = typingRecords.filter(r => r.done && r.ok).length;
+      document.getElementById('typingScoreBanner').innerText =
+        `Điểm nhập chữ Hàn: ${okCount} / ${introTypingData.length} (Quy đổi: ${getTypingScore10().toFixed(1)}/10)`;
+
+      const box = document.getElementById('typingList');
+      box.innerHTML = '';
+      typingRecords.filter(r => r.done).forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'typing-summary-item';
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:700;">${r.rom}</div>
+            <div style="font-family:'Noto Sans KR',sans-serif;font-size:13.5px;">Đáp án: ${r.kr} · Bạn nhập: ${r.userInput || '(trống)'}</div>
+          </div>
+          <span class="pill-tag ${r.ok ? 'ok' : 'err'}">${r.ok ? 'Đúng' : 'Sai'}</span>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function submitTypingStep() {
+      const inp = document.getElementById('krInput');
+      const val = normText(inp.value);
+      const target = introTypingData[tIdx];
+      const ok = val === normText(target.kr);
+
+      typingRecords[tIdx] = { ...target, userInput: val, ok, done: true };
+      renderTypingList();
+
+      if (tIdx < introTypingData.length - 1) {
+        tIdx++;
+        syncTypingPrompt();
+        inp.focus();
+      } else {
+        openDateTable1Min();
+      }
+    }
+
+    function finishTypingToDate() {
+      const inp = document.getElementById('krInput');
+      const val = normText(inp.value);
+      if (val && !typingRecords[tIdx].done) {
+        const target = introTypingData[tIdx];
+        typingRecords[tIdx] = {
+          ...target,
+          userInput: val,
+          ok: val === normText(target.kr),
+          done: true
+        };
+      }
+      renderTypingList();
+      openDateTable1Min();
+    }
+
+    document.getElementById('krInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitTypingStep();
+      }
+    });
+
+    function openDateTable1Min() {
+      stopTimers();
+      go('sDateTable');
+      let sec = 60;
+      const el = document.getElementById('clockDate1Min');
+      const paint = () => {
+        el.innerText = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      };
+      paint();
+      t3 = setInterval(() => {
+        sec--;
+        paint();
+        if (sec <= 0) {
+          clearInterval(t3);
+          openDateDraw();
+        }
+      }, 1000);
+    }
+
+    function getDateNetPoints() {
+      // Đúng +1, sai -1 (không âm dưới 0)
+      let pts = 0;
+      dRecords.forEach(r => {
+        if (!r.done) return;
+        pts += r.ok ? 1 : -1;
+      });
+      return Math.max(0, pts);
+    }
+
+    function getDateScore10() {
+      return (getDateNetPoints() / dateWords.length) * 10;
+    }
+
+    function openDateDraw() {
+      stopTimers();
+      dIdx = 0;
+      dRecords = dateWords.map(w => ({ ...w, strokes: [], ok: false, done: false }));
+      dPad.clearNow();
+      syncDatePrompt();
+      go('sDateDraw');
+    }
+
+    function syncDatePrompt() {
+      const cur = dateWords[dIdx];
+      document.getElementById('dDrawProgress').innerText = `Từ ${dIdx + 1} / ${dateWords.length}`;
+      document.getElementById('dDrawQuestion').innerText = `Vẽ chữ Hàn cho: ${cur.label} (${cur.rom})`;
+      document.getElementById('dDrawScoreLive').innerText = `Điểm hiện tại: ${getDateNetPoints()} (Sai trừ 1 điểm)`;
+    }
+
+    function isDateWordMatch(wordObj, strokes) {
+      if (!strokes || !strokes.length) return false;
+      return strokes.length >= wordObj.minStrokes && strokes.length <= wordObj.maxStrokes;
+    }
+
+    function submitDateDraw() {
+      const cur = dateWords[dIdx];
+      const ok = isDateWordMatch(cur, dSaved);
+      dRecords[dIdx] = {
+        ...cur,
+        strokes: dSaved.map(st => st.map(p => ({ x: p.x, y: p.y }))),
+        ok,
+        done: true
+      };
+      dPad.clearNow();
+
+      if (dIdx < dateWords.length - 1) {
+        dIdx++;
+        syncDatePrompt();
+      } else {
+        showDateResult();
+      }
+    }
+
+    function showDateResult() {
+      const net = getDateNetPoints();
+      document.getElementById('dResBadge').innerText = `${net} / ${dateWords.length}`;
+      document.getElementById('dResBanner').innerText =
+        `Điểm vẽ thời gian: ${net} / ${dateWords.length} (Quy đổi: ${getDateScore10().toFixed(1)}/10)`;
+
+      const box = document.getElementById('dResList');
+      box.innerHTML = '';
+      dRecords.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'grade-item';
+
+        const left = document.createElement('div');
+        left.className = 'grade-left';
+
+        const krBox = document.createElement('div');
+        krBox.className = 'grade-target';
+        krBox.innerText = item.kr;
+
+        const mini = document.createElement('canvas');
+        mini.width = 64;
+        mini.height = 48;
+        mini.className = 'grade-thumb';
+        drawMini(mini, item.strokes);
+
+        const info = document.createElement('div');
+        info.innerHTML = `<div style="font-weight:700;font-size:13px;">${item.label} (${item.rom})</div>`;
+
+        left.appendChild(krBox);
+        left.appendChild(mini);
+        left.appendChild(info);
+
+        const tag = document.createElement('span');
+        tag.className = `pill-tag ${item.ok ? 'ok' : 'err'}`;
+        tag.innerText = item.ok ? 'Đúng (+1)' : 'Sai (-1)';
+
+        row.appendChild(left);
+        row.appendChild(tag);
+        box.appendChild(row);
+      });
+
+      go('sDateResult');
+    }
+
+    function shuffleArr(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getMatchScore10() {
+      const okPairs = Object.keys(matchedMap).length;
+      const raw = Math.max(0, okPairs - wrongPairCount * 0.5);
+      return (raw / months12.length) * 10;
+    }
+
+    function openMonthsMatch() {
+      stopTimers();
+      selectedMonthId = null;
+      selectedKrId = null;
+      matchedMap = {};
+      wrongPairCount = 0;
+      shuffledRightMonths = shuffleArr(months12);
+      renderMatchBoard();
+      go('sMonthsMatch');
+    }
+
+    function renderMatchBoard() {
+      const okCount = Object.keys(matchedMap).length;
+      document.getElementById('matchProgress').innerText = `Đã nối: ${okCount} / ${months12.length}`;
+      document.getElementById('matchScoreBanner').innerText =
+        `Điểm nối từ 12 tháng: ${okCount} / ${months12.length} (Quy đổi: ${getMatchScore10().toFixed(1)}/10)`;
+
+      const leftCol = document.getElementById('leftMonthsCol');
+      const rightCol = document.getElementById('rightMonthsCol');
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      const usedKrIds = new Set(Object.values(matchedMap));
+
+      months12.forEach(m => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'match-btn';
+        if (matchedMap[m.id]) btn.classList.add('matched');
+        else if (selectedMonthId === m.id) btn.classList.add('selected');
+        btn.innerText = m.label;
+        btn.disabled = Boolean(matchedMap[m.id]);
+        btn.onclick = () => {
+          selectedMonthId = (selectedMonthId === m.id) ? null : m.id;
+          checkPairMatch();
+          renderMatchBoard();
+        };
+        leftCol.appendChild(btn);
+      });
+
+      shuffledRightMonths.forEach(k => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'match-btn kr-tile';
+        if (usedKrIds.has(k.id)) btn.classList.add('matched');
+        else if (selectedKrId === k.id) btn.classList.add('selected');
+        btn.innerText = k.kr;
+        btn.disabled = usedKrIds.has(k.id);
+        btn.onclick = () => {
+          selectedKrId = (selectedKrId === k.id) ? null : k.id;
+          checkPairMatch();
+          renderMatchBoard();
+        };
+        rightCol.appendChild(btn);
+      });
+    }
+
+    function checkPairMatch() {
+      if (selectedMonthId === null || selectedKrId === null) return;
+      if (selectedMonthId === selectedKrId) {
+        matchedMap[selectedMonthId] = selectedKrId;
+      } else {
+        wrongPairCount++;
+      }
+      selectedMonthId = null;
+      selectedKrId = null;
+    }
+
+    function getChibiQuoteByAvg(avg) {
+      if (avg >= 10) return 'Trà My giỏi quáaa đi phải thưởng kẹoo';
+      if (avg < 5) return 'Mày học kiểu gì vậy MYYYYYYY???';
+      if (avg < 6) return 'trời ơi cố gáng lên';
+      return 'lần sau cố gắng hơnnn nha';
+    }
+
+    function openFinalAverage() {
+      stopTimers();
+      const parts = [
+        { name: '1. Vẽ nguyên âm cơ bản', score10: getVowelScore10() },
+        { name: '2. Nhập chữ Hàn giới thiệu', score10: getTypingScore10() },
+        { name: '3. Vẽ từ vựng thời gian', score10: getDateScore10() },
+        { name: '4. Nối từ 12 tháng', score10: getMatchScore10() }
+      ];
+
+      const avg = parts.reduce((acc, p) => acc + p.score10, 0) / parts.length;
+      const avgRounded = Number(avg.toFixed(1));
+
+      document.getElementById('finalAvgPill').innerText = `Trung bình: ${avgRounded.toFixed(1)} / 10`;
+      document.getElementById('finalAvgBig').innerText = `Điểm trung bình: ${avgRounded.toFixed(1)} / 10`;
+      document.getElementById('finalChibiQuote').innerText = getChibiQuoteByAvg(avgRounded);
+
+      const listEl = document.getElementById('finalBreakdownList');
+      listEl.innerHTML = '';
+      parts.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'grade-item';
+        row.innerHTML = `
+          <div style="font-weight:700;font-size:13.5px;">${p.name}</div>
+          <span class="pill-tag ${p.score10 >= 5 ? 'ok' : 'err'}">${p.score10.toFixed(1)} / 10</span>
+        `;
+        listEl.appendChild(row);
+      });
+
+      go('sFinal');
+    }
+
+    syncVowelPrompt();
+    syncTypingPrompt();
+    syncDatePrompt();
+  </script>
+</body>
+</html>
